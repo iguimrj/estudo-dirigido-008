@@ -1,11 +1,12 @@
 from django.shortcuts import render
 from rest_framework import generics
-from .models import Unidade, Sala, Status, Bem
+from .models import Unidade, Sala, Status, Bem, Categoria
 from .serializers import (
     UnidadeSerializer,
     SalaSerializer,
     StatusSerializer,
-    BemSerializer
+    BemSerializer,
+    CategoriaSerializer,
 )
 
 class UnidadeListCreate(generics.ListCreateAPIView):
@@ -31,3 +32,7 @@ class BemListCreate(generics.ListCreateAPIView):
 class BemDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = Bem.objects.all()
     serializer_class = BemSerializer
+
+class CategoriaListCreate(generics.ListCreateAPIView):
+    queryset = Categoria.objects.all()
+    serializer_class = CategoriaSerializer

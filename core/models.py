@@ -23,7 +23,13 @@ class Status(models.Model):
     def __str__(self):
         return self.nome
 
+class Categoria(models.Model):
+    nome = models.CharField(max_length=100)
+    descricao = models.TextField(blank=True)
 
+    def __str__(self):
+        return self.nome    
+    
 class Bem(models.Model):
     nome = models.CharField(max_length=200)
     tombo = models.CharField(max_length=50, unique=True)
