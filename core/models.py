@@ -33,6 +33,7 @@ class Categoria(models.Model):
 class Bem(models.Model):
     nome = models.CharField(max_length=200)
     tombo = models.CharField(max_length=50, unique=True)
+    categoria = models.ForeignKey(Categoria, on_delete=models.SET_NULL, null=True, blank=True)
     unidade = models.ForeignKey(Unidade, on_delete=models.PROTECT, related_name="bens")
     sala = models.ForeignKey(Sala, on_delete=models.SET_NULL, null=True, blank=True)
     status = models.ForeignKey(Status, on_delete=models.SET_NULL, null=True, blank=True)
@@ -42,3 +43,4 @@ class Bem(models.Model):
 
     def __str__(self):
         return f"{self.nome} ({self.tombo})"
+
